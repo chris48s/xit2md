@@ -8,6 +8,7 @@ from stage_left.types import State
 from .__version__ import __version__
 
 _COMMENT_STYLES = {
+    # https://www.markdownguide.org/hacks/#comments
     "md": "[//]: # (unnamed group)",
     "html": "<!-- unnamed group -->",
 }

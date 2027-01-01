@@ -26,7 +26,7 @@ test:
 build:
 	poetry build
 
-DOCS.md: xit2md docs.sh
+DOCS.md: xit2md/* docs.sh
 	./docs.sh > DOCS.md
 
 # usage: `make release version=0.0.0`

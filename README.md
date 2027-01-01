@@ -15,7 +15,7 @@
 pip install xit2md
 ```
 
-## Usage
+## Quick Start
 
 ### On the Console
 
@@ -25,9 +25,6 @@ $ xit2md in.xit > out.md
 
 # fetch [x]it! file from the web and convert to markdown
 $ curl "https://myserver.com/example.xit" | xit2md
-
-# separate unnamed groups with HTML comments
-$ xit2md --comment-style html in.xit > out.md
 ```
 
 ### As a Library
@@ -43,8 +40,8 @@ $ xit2md --comment-style html in.xit > out.md
 ... [?] In Question
 ... """
 
->>> print(xit2md_text(xit, heading_level=2))
-## Named Group
+>>> print(xit2md_text(xit))
+# Named Group
 - [ ] Open
 - [x] Checked
 - [ ] Ongoing
@@ -52,7 +49,5 @@ $ xit2md --comment-style html in.xit > out.md
 - [ ] In Question
 ```
 
-By default, `xit2md_text` inserts `[//]: # (unnamed group)` before each
-unnamed group to keep adjacent lists separate. Use
-`xit2md_text(xit, comment_style="html")` to insert `<!-- unnamed group -->`
-instead. Named groups still use headings.
+Documentation of additional options and parameters is in
+[DOCS.md](https://github.com/chris48s/xit2md/blob/main/DOCS.md)

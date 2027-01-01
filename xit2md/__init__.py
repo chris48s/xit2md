@@ -38,8 +38,9 @@ def xit2md_text(text, heading_level=1, comment_style="md"):
             Group titles will be represented using this heading level
             https://www.markdownguide.org/basic-syntax/#headings
             Default: ``1``
-        comment_style (str): Use Markdown (``md``, the default) or HTML
+        comment_style (str): Use Markdown (``md``) or HTML
             (``html``) comments to separate unnamed groups.
+            Default: ``md``
 
     Returns:
         str: String containing markdown task lists

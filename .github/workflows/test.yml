@@ -18,6 +18,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
           pre-install: poetry
 
+      - name: Ensure docs are up to date
+        if: matrix.python-version >= '3.12'
+        run: |
+          make DOCS.md
+          git diff --exit-code DOCS.md
+
   write-badges:
     needs: build
     uses: chris48s/python-package-shared/.github/workflows/write-badges-poetry2.yml@main

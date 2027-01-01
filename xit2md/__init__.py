@@ -7,6 +7,11 @@ from stage_left.types import State
 
 from .__version__ import __version__
 
+_COMMENT_STYLES = {
+    "md": "[//]: # (unnamed group)",
+    "html": "<!-- unnamed group -->",
+}
+
 
 def _get_description(item):
     lines = item.description.split("\n")
@@ -22,7 +27,7 @@ def _get_heading(title, heading_level):
     return f"{'#' * heading_level} " + title
 
 
-def xit2md_text(text, heading_level=1):
+def xit2md_text(text, heading_level=1, comment_style="md"):
     """Convert a [x]it string to a markdown task list
     https://www.markdownguide.org/extended-syntax/#task-lists
 
@@ -32,10 +37,15 @@ def xit2md_text(text, heading_level=1):
             Group titles will be represented using this heading level
             https://www.markdownguide.org/basic-syntax/#headings
             Default: ``1``
+        comment_style (str): Use Markdown (``md``, the default) or HTML
+            (``html``) comments to separate unnamed groups.
 
     Returns:
         str: String containing markdown task lists
     """
+    if comment_style not in _COMMENT_STYLES:
+        raise ValueError("comment_style must be 'md' or 'html'")
+
     out = []
     parsed = parse_text(text)
     for group in parsed:
@@ -45,8 +55,7 @@ def xit2md_text(text, heading_level=1):
             else:
                 out.append(_get_heading(group.title, heading_level))
         else:
-            # https://www.markdownguide.org/hacks/#comments
-            out.append("[//]: # (unnamed group)")
+            out.append(_COMMENT_STYLES[comment_style])
 
         for item in group.items:
             if item.state == State.CHECKED:
@@ -86,6 +95,13 @@ def main():
     )
 
     parser.add_argument(
+        "--comment-style",
+        choices=tuple(_COMMENT_STYLES),
+        default="md",
+        help="Comment style for unnamed groups (default: md)",
+    )
+
+    parser.add_argument(
         "--version", action="version", version=f"%(prog)s {__version__}"
     )
 
@@ -95,7 +111,13 @@ def main():
         parser.print_help()
         return 0
 
-    sys.stdout.write(xit2md_text(args.file.read(), heading_level=args.heading_level))
+    sys.stdout.write(
+        xit2md_text(
+            args.file.read(),
+            heading_level=args.heading_level,
+            comment_style=args.comment_style,
+        )
+    )
     return 0
 
 

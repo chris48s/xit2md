@@ -25,6 +25,9 @@ $ xit2md in.xit > out.md
 
 # fetch [x]it! file from the web and convert to markdown
 $ curl "https://myserver.com/example.xit" | xit2md
+
+# separate unnamed groups with HTML comments
+$ xit2md --comment-style html in.xit > out.md
 ```
 
 ### As a Library
@@ -48,3 +51,8 @@ $ curl "https://myserver.com/example.xit" | xit2md
 - [x] ~Obsolete~
 - [ ] In Question
 ```
+
+By default, `xit2md_text` inserts `[//]: # (unnamed group)` before each
+unnamed group to keep adjacent lists separate. Use
+`xit2md_text(xit, comment_style="html")` to insert `<!-- unnamed group -->`
+instead. Named groups still use headings.

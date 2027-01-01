@@ -1,5 +1,10 @@
 # Changelog
 
+## 📦 0.4.0
+
+* Add `comment_style`/`--comment-style` param
+* Tested on python 3.15
+
 ## 📦 0.3.0
 
 * Drop testing on python < 3.10
